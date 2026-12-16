@@ -1,5 +1,11 @@
 # Changes
 
+## [2.1.0](https://github.com/prantlf/finish-release-action/compare/v2.0.0...v2.1.0) (2026-12-16)
+
+### Features
+
+* Add input to set package name for default assets ([e87e129](https://github.com/prantlf/finish-release-action/commit/e87e129f2002cf3c92dda89fb7eb915418d3c921))
+
 ## [2.0.0](https://github.com/prantlf/finish-release-action/compare/v1.8.0...v2.0.0) (2026-07-19)
 
 ### Features
