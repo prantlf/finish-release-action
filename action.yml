@@ -7,6 +7,9 @@ branding:
   color: yellow
 
 inputs:
+  name:
+    description: >-
+      The name of the archived assets without the platform and architecture and without the `.zip` extension. The project name from `v.mod`, `go.mod`, `package.json` or `Cargo.toml` will be used by default. The name of the standard assets to be published will be `{name}-{os}-{arch}.zip`, for example: `newchanges-linux-x64.zip`.
   branches:
     description: >-
       Branches which this action should run for, which are used to publishing releases. Use spaces for separating the branch names. If you want to use multiple lines in YAML, introduce them with ">-". If you want to allow all branches, set the value to "*".
@@ -103,6 +106,7 @@ runs:
     if: ${{ steps.setup.outputs.enable == 'true' }}
     shell: bash
     env:
+      FR_NAME: ${{ inputs.name }}
       FR_NO_NODE: ${{ inputs.no-node }}
       FR_NO_VLANG: ${{ inputs.no-vlang }}
       FR_NO_RUST: ${{ inputs.no-rust }}
@@ -122,6 +126,10 @@ runs:
       git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
       git config --global user.name "github-actions[bot]"
       VP_OPTIONS="-yv --commit --tag"
+      if [[ "$FR_NAME" != "" ]]; then
+        echo "Archive name set to $FR_NAME"
+        VP_OPTIONS="$VP_OPTIONS --name $FR_NAME"
+      fi
       if [[ "$FR_NO_NODE" == "true" ]]; then
         echo "Node.js detection disabled"
         VP_OPTIONS="$VP_OPTIONS --no-node"

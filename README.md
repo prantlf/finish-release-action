@@ -34,6 +34,13 @@ jobs:
 
 The following parameters can be specified using the `with` object:
 
+### name
+
+Type: `String`<br>
+Default: (read from `v.mod`, `go.mod`, `package.json` or `Cargo.toml`)
+
+The name of the archived assets without the platform and architecture and without the `.zip` extension. The project name from `v.mod`, `go.mod`, `package.json` or `Cargo.toml` will be used by default. The name of the standard assets to be published will be `{name}-{os}-{arch}.zip`, for example: `newchanges-linux-x64.zip`.
+
 ### branches
 
 Type: `String`<br>
